@@ -1,0 +1,6 @@
+{
+  "name": "絵合わせ",
+  "description": "和の木版画風イラストや伝統文様のカードをめくってペアを揃える、ひとり遊び・ふたり対戦対応の絵合わせ（神経衰弱）ゲーム。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

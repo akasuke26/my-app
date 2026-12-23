@@ -1,0 +1,201 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-felt-deep: #0f2620;
+  --color-felt-base: #15332b;
+  --color-felt-light: #1e4338;
+  --color-paper: #faf9f5;
+  --color-paper-warm: #f2efe7;
+  --color-ink: #1e2421;
+  --color-vermilion: #c84232;
+  --color-vermilion-hover: #b23728;
+  --color-brass: #d4a853;
+  --color-pine-accent: #4fa37c;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: #f3f2ec;
+    background-color: var(--color-felt-deep);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+}
+
+/* Deep pine felt tabletop surface with subtle woven grain */
+.tabletop-surface {
+  background-color: var(--color-felt-deep);
+  background-image:
+    radial-gradient(ellipse 90% 75% at 50% 42%, rgba(36, 84, 68, 0.72) 0%, rgba(19, 48, 40, 0.88) 58%, rgba(11, 28, 23, 1) 100%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(0, 0, 0, 0.04) 0px,
+      rgba(0, 0, 0, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Subtle paper grain overlay for authentic card stock */
+.washi-card-face {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.65) 0%, transparent 55%),
+    radial-gradient(circle at 80% 85%, rgba(210, 200, 180, 0.2) 0%, transparent 60%);
+}
+
+/* 3D card flip mechanics */
+.card-perspective {
+  perspective: 960px;
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face-front {
+  transform: rotateY(180deg);
+}
+
+/* Subtle mismatch shake */
+@keyframes card-mismatch-shake {
+  0%, 100% {
+    transform: rotateY(180deg) translateX(0);
+  }
+  20% {
+    transform: rotateY(180deg) translateX(-5px);
+  }
+  45% {
+    transform: rotateY(180deg) translateX(5px);
+  }
+  70% {
+    transform: rotateY(180deg) translateX(-3px);
+  }
+  85% {
+    transform: rotateY(180deg) translateX(2px);
+  }
+}
+
+.card-inner.is-mismatched {
+  animation: card-mismatch-shake 340ms ease-out;
+}
+
+/* Gentle settle scale when a pair matches */
+@keyframes card-match-settle {
+  0% {
+    transform: rotateY(180deg) scale(1);
+  }
+  40% {
+    transform: rotateY(180deg) scale(1.045);
+  }
+  100% {
+    transform: rotateY(180deg) scale(1);
+  }
+}
+
+.card-inner.is-matched-pop {
+  animation: card-match-settle 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle deal/entrance animation */
+@keyframes fade-up-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-card-enter {
+  animation: fade-up-enter 260ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Hint ring pulse */
+@keyframes hint-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 2px rgba(212, 168, 83, 0.85), 0 8px 20px rgba(0, 0, 0, 0.32);
+  }
+  50% {
+    box-shadow: 0 0 0 4px rgba(212, 168, 83, 1), 0 0 22px rgba(212, 168, 83, 0.45);
+  }
+}
+
+.is-hinted {
+  animation: hint-glow 850ms ease-in-out infinite;
+}
+
+/* Combo toast float */
+@keyframes combo-toast {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.95);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+  }
+}
+
+.animate-combo-toast {
+  animation: combo-toast 1100ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-inner {
+    transition-duration: 1ms;
+  }
+  .card-inner.is-mismatched,
+  .card-inner.is-matched-pop,
+  .animate-card-enter,
+  .is-hinted,
+  .animate-combo-toast {
+    animation: none !important;
+  }
+}
